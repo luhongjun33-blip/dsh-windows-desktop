@@ -1,0 +1,17 @@
+/pro/bin/
+node_modules/
+.env
+.env.*
+*.exe
+*.dll
+*.pdb
+*.zip
+*.tgz
+*.log
+__pycache__/
+office-check-*/
+dsh-pro-check-*/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

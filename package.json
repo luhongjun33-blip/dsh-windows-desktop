@@ -1,0 +1,57 @@
+{
+  "name": "dsh-virtual-desktop-pro",
+  "version": "0.2.0-beta.1",
+  "private": true,
+  "description": "本机 Windows 子桌面，手动接管和经授权的文件夹、Word、Excel、PowerPoint 协作。/vdp 打开预览。",
+  "type": "module",
+  "main": "./pro/index.js",
+  "exports": {
+    ".": "./pro/index.js",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luhongjun33-blip/dsh-windows-desktop.git"
+  },
+  "files": [
+    "pro/*.js",
+    "pro/native/*.cs",
+    "cordis.patch.yml",
+    "LICENSE",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "assets/",
+    "docs/",
+    "examples/",
+    "test/"
+  ],
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "engines": {
+    "node": ">=20.18",
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "node pro/build.js",
+    "check": "node --check pro/index.js && node --check pro/bridge.js && node --check pro/build.js && node --test test/desktop.test.js && node test/docs-links.mjs && node pro/build.js --verify",
+    "test:docs": "node test/docs-links.mjs",
+    "test": "node --test test/desktop.test.js"
+  },
+  "homepage": "https://github.com/luhongjun33-blip/dsh-windows-desktop#readme",
+  "bugs": {
+    "url": "https://github.com/luhongjun33-blip/dsh-windows-desktop/issues"
+  }
+}
